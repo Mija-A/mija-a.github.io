@@ -1,93 +1,101 @@
-// show focus rings only for keyboard users
-document.addEventListener('keydown', e => { if (e.key === 'Tab') document.documentElement.classList.add('kbd'); });
-document.addEventListener('pointerdown', () => document.documentElement.classList.remove('kbd'));
-// research blocks: placeholder links do nothing; copy citation buttons
-document.querySelectorAll('a[data-soon]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
-document.querySelectorAll('.cite .copy').forEach(b => b.addEventListener('click', () => {
-  const span = b.previousElementSibling;
-  navigator.clipboard.writeText(span.textContent).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy citation', 1500); })
-    .catch(() => { const r = document.createRange(); r.selectNodeContents(span); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
-}));
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mija Aleksandraviciute</title>
+<meta name="description" content="Mija Aleksandraviciute, Data Science &amp; Economics, University of Rochester. Research on how AI systems represent people.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='9' cy='11' r='3' fill='%23d99a00'/%3E%3Ccircle cx='22' cy='9' r='3' fill='%2300704a'/%3E%3Ccircle cx='16' cy='23' r='3' fill='%23c1272d'/%3E%3Cpath d='M9 11 22 9 16 23Z' fill='none' stroke='%231b1d22' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/script.js" defer></script>
+<!-- Visitor stats (GoatCounter). Dashboard: https://mija-a.goatcounter.com. allow_local also counts previews opened from your own computer. -->
+<script data-goatcounter="https://mija-a.goatcounter.com/count" data-goatcounter-settings='{"allow_local": true}' async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
 
-// photo: shows photo.jpg if it exists next to this page
-(() => { const i = document.getElementById('photo'); i.onerror = () => i.remove(); i.onload = () => i.parentElement.classList.add('has-img'); i.src = 'photo.jpg'; })();
+<nav class="top" aria-label="Contact">
+  <div class="icons">
+    <div class="pop-wrap">
+      <button class="icon" id="mailBtn" type="button" aria-label="Email" aria-expanded="false" aria-controls="mailPop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.2V17h16V7.2l-8 5.3-8-5.3ZM5.4 7l6.6 4.4L18.6 7H5.4Z"/></svg>
+      </button>
+      <div class="pop" id="mailPop" role="dialog" aria-label="Email address" hidden>
+        <span class="pop-addr" id="emailText">maleksa2@u.rochester.edu</span>
+      </div>
+    </div>
+    <a class="icon" href="https://linkedin.com/in/mijaaleksandraviciute" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm2.3 7.3V18h2.6v-7.7H6.3Zm1.3-4.1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm3.4 4.1V18h2.6v-4c0-1.1.2-2.1 1.5-2.1s1.4 1.2 1.4 2.2V18H19v-4.4c0-2.2-.5-3.5-2.9-3.5-1.2 0-2 .6-2.3 1.2v-1H11Z"/></svg>
+    </a>
+    <a class="icon cv" href="CV-Mija%20Aleksandraviciute.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)">CV</a>
+  </div>
+</nav>
 
-// email popover
-(() => {
-  const btn = document.getElementById('mailBtn'), pop = document.getElementById('mailPop');
-  const set = open => { pop.hidden = !open; btn.setAttribute('aria-expanded', open); };
-  btn.addEventListener('click', e => { e.stopPropagation(); set(pop.hidden); });
-  pop.addEventListener('click', e => e.stopPropagation());
-  document.addEventListener('click', () => set(false));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { set(false); btn.focus(); } });
-})();
+<div class="name">
+  <h1 class="sr">Mija Aleksandraviciute</h1>
+  <canvas id="nameDots" aria-hidden="true"></canvas>
+</div>
 
-const nameFont = () => getComputedStyle(document.documentElement).getPropertyValue('--name').trim();
-// Name in dots; near the cursor the dots link into a small network.
-(() => {
-  const cv = document.getElementById('nameDots'), ctx = cv.getContext('2d');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W = 0, H = 0, pts = [], mx = -1e4, my = -1e4, tx = -1e4, ty = -1e4, inside = false;
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+<header class="intro">
+  <div class="photo">photo<img id="photo" alt="Mija Aleksandraviciute"></div>
+  <div class="bio">
+    <p class="role">Data Science &amp; Economics, University of Rochester</p>
+    <p>I'm interested in how AI systems represent people: how faithfully language models capture the views of different people and communities, and where biases might emerge. My past work spans computational social science and economics, and I'm increasingly interested in how interpretability and preference learning can help us understand and reduce these biases.</p>
+    <p>I've been fortunate to work with Cantay Caliskan at the University of Rochester and, previously, Robert Seamans at NYU Stern.</p>
+  </div>
+</header>
 
-  function build() {
-    W = cv.parentElement.clientWidth;
-    const o0 = document.createElement('canvas').getContext('2d');
-    const fit = (lines, cap) => { o0.font = '700 100px ' + nameFont(); const w = Math.max(...lines.map(l => o0.measureText(l).width)); return Math.min(cap, 100 * (W * 0.95) / w); };
-    let lines = ['Mija Aleksandraviciute'], fs = fit(lines, 96);
-    if (fs < 46) { lines = ['Mija', 'Aleksandraviciute']; fs = fit(lines, 96); }
-    H = Math.round(lines.length * fs * 1.12 + 8); cv.style.height = H + 'px';
-    const d = devicePixelRatio || 1; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-    const off = document.createElement('canvas'); off.width = W; off.height = H;
-    const o = off.getContext('2d', { willReadFrequently: true });
-    o.font = `700 ${fs}px ` + nameFont(); o.fillStyle = '#000'; o.textBaseline = 'middle';
-    lines.forEach((l, i) => o.fillText(l, 1, 4 + fs * 1.12 * (i + 0.5)));
-    const data = o.getImageData(0, 0, W, H).data;
-    let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    pts = []; const step = Math.max(1.9, Math.min(3, fs / 30));
-    for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
-      const jx = x + (rnd() - 0.5) * step, jy = y + (rnd() - 0.5) * step;
-      if (data[((jy | 0) * W + (jx | 0)) * 4 + 3] > 128 && rnd() < 0.8) pts.push({ hx: jx, hy: jy, x: jx, y: jy, ph: rnd() * 6.28 });
-    }
-    // flag stripes: yellow, green, red from the top to the bottom of each line of letters
-    const lh = fs * 1.12;
-    lines.forEach((_, li) => {
-      const mine = pts.filter(p => Math.min(lines.length - 1, Math.max(0, Math.floor((p.hy - 4) / lh))) === li);
-      const ys = mine.map(p => p.hy).sort((a, b) => a - b);
-      const top = ys[Math.floor(ys.length * 0.03)] || 0, bot = ys[Math.floor(ys.length * 0.97)] || 1;
-      mine.forEach(p => { p.band = Math.max(0, Math.min(2, Math.floor((p.hy - top) / ((bot - top) / 3)))); });
-    });
-  }
-  function draw(t) {
-    const ink = css('--ink'), R = 58;
-    const flag = [css('--lt-y'), css('--lt-g'), css('--lt-r')];
-    if (inside) { mx += (tx - mx) * 0.25; my += (ty - my) * 0.25; } else { mx = my = -1e4; }
-    ctx.clearRect(0, 0, W, H);
-    const near = [];
-    for (const p of pts) {
-      let gx = p.hx + (reduce ? 0 : Math.sin(t * 0.9 + p.ph) * 0.35), gy = p.hy + (reduce ? 0 : Math.cos(t * 0.8 + p.ph) * 0.35);
-      const dx = gx - mx, dy = gy - my, dd = Math.hypot(dx, dy);
-      if (dd < R) { const f = 1 - dd / R; gx += dx / (dd || 1) * f * 10; gy += dy / (dd || 1) * f * 10; near.push(p); }
-      p.x += (gx - p.x) * 0.2; p.y += (gy - p.y) * 0.2;
-    }
-    ctx.lineWidth = 0.6;
-    for (let i = 0; i < near.length; i++) { let k = 0; for (let j = i + 1; j < near.length && k < 2; j++) {
-      const a = near[i], b = near[j], dd = (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
-      if (dd < 200) { ctx.strokeStyle = flag[a.band ?? 1]; ctx.globalAlpha = Math.max(0, 1 - Math.hypot((a.x + b.x) / 2 - mx, (a.y + b.y) / 2 - my) / R) * 0.85; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); k++; }
-    } }
-    ctx.globalAlpha = 1;
-    const ns = new Set(near);
-    ctx.fillStyle = ink; ctx.beginPath();
-    for (const p of pts) if (!ns.has(p)) { ctx.moveTo(p.x + 1, p.y); ctx.arc(p.x, p.y, 1, 0, 6.283); }
-    ctx.fill();
-    for (const p of near) { ctx.fillStyle = flag[p.band ?? 1]; ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 6.283); ctx.fill(); }
-  }
-  const pos = e => { const r = cv.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; if (!inside) { mx = tx; my = ty; } inside = true; if (reduce) draw(0); };
-  cv.addEventListener('pointermove', pos); cv.addEventListener('pointerdown', pos);
-  cv.addEventListener('pointerleave', () => { inside = false; if (reduce) draw(0); });
-  new ResizeObserver(() => { build(); draw(0); }).observe(cv.parentElement);
-  window.rebuildName = () => { build(); draw(0); };
-  (document.fonts ? document.fonts.load('700 40px ' + nameFont()).catch(() => {}) : Promise.resolve()).then(() => { build(); draw(0); });
-  build();
-  if (reduce) draw(0); else { const loop = now => { draw(now / 1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
-})();
+<section aria-labelledby="rh">
+  <h2 id="rh">Research</h2>
+  <h3 class="sub">Papers</h3>
+  <div class="blocks">
+    <details class="block">
+      <summary>
+        <span class="status">working paper · 2026</span>
+        <h3>Resurrecting Theology: When Historical Scholars Confront the Modern World Through AI</h3>
+        <p class="who">Cantay Caliskan, Mija Aleksandraviciute, Anna Fang</p>
+        <!-- Paste the SSRN link in place of # once it's live, and delete data-soon -->
+        <div class="bl"><a href="#" data-soon target="_blank" rel="noopener" title="Link coming soon">SSRN</a></div>
+        <span class="more" aria-hidden="true"></span>
+      </summary>
+      <div class="body">
+        <p>We employ persona prompting and retrieval-augmented generation (RAG) to simulate the worldviews of historical religious and intellectual figures across frontier and regionally developed open-weight language models. Using scholar-specific retrieval corpora, we generate responses to the World Values Survey and Pew Global Attitudes Survey, benchmarking them against contemporary human populations and documented ideological differences between scholars. Through variance decomposition and cross-model comparisons, we find that model identity explains more variation in responses than scholar identity. Retrieval increases differentiation between personas without improving their fidelity to documented historical positions, while regional models show no detectable advantage in representing their own cultural traditions under English-language prompting.</p>
+        <div class="cite"><span>Cantay Caliskan, Mija Aleksandraviciute, Anna Fang. (2026). Resurrecting Theology: When Historical Scholars Confront the Modern World Through AI. Working paper.</span><button type="button" class="copy">Copy citation</button></div>
+      </div>
+    </details>
+    <details class="block">
+      <summary>
+        <span class="status">preprint · 2026</span>
+        <h3>Space for Growth? Startups on the Final Frontier</h3>
+        <p class="who">Mija Aleksandraviciute, S. Michael Impink, Robert Seamans</p>
+        <div class="bl"><a href="https://ssrn.com/abstract=6519958" target="_blank" rel="noopener">SSRN</a></div>
+        <span class="more" aria-hidden="true"></span>
+      </summary>
+      <div class="body">
+        <p>We examine how local research ecosystems and institutional infrastructure shape venture entry and funding in the U.S. commercial space industry. Combining startup-level data from Crunchbase with state-year measures of scientific research employment, wages, and NASA grant activity, we estimate fixed-effects regression models to assess the role of public and private investment. We find that private scientific research investment and the number of NASA grants awarded, rather than their monetary size, are positively associated with venture funding. These relationships are more pronounced in states with launch infrastructure and supportive legislation, while the presence of female founders further strengthens the association between NASA grant activity and venture funding.</p>
+        <div class="cite"><span>Mija Aleksandraviciute, S. Michael Impink, Robert Seamans. (2026). Space for Growth? Startups on the Final Frontier. HEC Paris Research Paper, SSRN.</span><button type="button" class="copy">Copy citation</button></div>
+      </div>
+    </details>
+  </div>
+  <h3 class="sub">In progress</h3>
+  <div class="blocks">
+    <details class="block">
+      <summary>
+        <span class="status">draft · 2026</span>
+        <h3>Beyond Institutional Metrics: Multimodal AI for Measuring Campus Environments</h3>
+        <p class="who">Cantay Caliskan, Mija Aleksandraviciute, Niels Weisbeek, Jingwen Hu</p>
+        <span class="more" aria-hidden="true"></span>
+      </summary>
+      <div class="body">
+        <p>We develop a multimodal framework for measuring the physical and social environments of U.S. colleges and universities. Using computer vision and vision-language models, we quantify characteristics such as perceived safety, aesthetic quality, campus vibrancy, and opportunities for social interaction from street-level imagery. We construct pedestrian networks from OpenStreetMap data, apply shortest-path algorithms to calculate inter-building walking distances, and classify buildings by function. Alongside evaluating model-generated assessments against human annotations, we integrate these environmental measures with student-organization records and institutional data to investigate whether campus characteristics help explain differences in student outcomes beyond traditional institutional indicators.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>Updated November 2026</footer>
+</div>
+</body>
+</html>
