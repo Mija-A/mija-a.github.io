@@ -70,8 +70,6 @@ h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Research */
-.sub { font: 600 0.78rem var(--display); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 1.6rem 0 0.7rem; }
-h2 + .sub { margin-top: 0; }
 .blocks { display: grid; gap: 0.8rem; max-width: 660px; }
 .block { border: 1px solid var(--line); border-radius: 8px; transition: border-color .2s; }
 .block:hover, .block[open] { border-color: var(--accent); }
