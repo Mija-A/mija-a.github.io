@@ -1,4 +1,4 @@
-/* Layout: icons top right; the name drawn in dots that link up under the cursor; photo beside a short bio; research blocks. */
+/* Layout: the name drawn in dots that link up under the cursor; photo with contact icons beside a short bio; research blocks. */
 :root {
   --bg: #ffffff;
   --surface: #f7f8fa;
@@ -40,21 +40,20 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; }
 h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem; }
 
-/* Top line */
-.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.top h1 { font-size: 1.15rem; font-weight: 700; }
-.icons { display: flex; gap: 0.2rem; align-items: center; }
+/* Contact icons under the photo */
+.side { display: grid; justify-items: center; gap: 0.7rem; }
+.icons { display: flex; gap: 0.2rem; align-items: center; justify-content: center; }
 .icon { min-width: 38px; height: 38px; display: grid; place-items: center; border-radius: 8px; color: var(--ink); background: none; border: 0; padding: 0 4px; cursor: pointer; text-decoration: none; }
 .icon svg { width: 21px; height: 21px; fill: currentColor; }
 .icon.cv { font: 500 0.95rem "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0; }
 .icon:hover, .icon[aria-expanded="true"] { color: var(--accent); background: var(--surface); }
 .pop-wrap { position: relative; }
-.pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.55rem 0.85rem; box-shadow: 0 8px 22px rgba(0,0,0,.10); display: flex; align-items: center; gap: 0.7rem; width: max-content; max-width: calc(100vw - 32px); }
+.pop { position: absolute; left: 0; top: calc(100% + 6px); z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.55rem 0.85rem; box-shadow: 0 8px 22px rgba(0,0,0,.10); display: flex; align-items: center; gap: 0.7rem; width: max-content; max-width: calc(100vw - 32px); }
 .pop[hidden] { display: none; }
 .pop-addr { font: 400 0.92rem "Helvetica Neue", Helvetica, Arial, sans-serif; user-select: all; overflow-wrap: anywhere; }
 
 /* Intro */
-.intro { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 2rem; align-items: start; }
+.intro { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 2rem; align-items: start; }
 .photo { position: relative; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; border: 1.5px dashed var(--line); display: grid; place-items: center; background: var(--surface); font: 400 0.72rem var(--mono); color: var(--muted); }
 .photo.has-img { border: 0; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -63,8 +62,7 @@ h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem; }
 .bio p + p { margin-top: 0.9rem; }
 
 /* Stippled name */
-.top { justify-content: flex-end; }
-.name { position: relative; margin-top: -0.5rem; }
+.name { position: relative; }
 .name canvas { display: block; width: 100%; height: 110px; cursor: crosshair; touch-action: pan-y; }
 .name .hint { font: 400 0.72rem var(--mono); color: var(--muted); margin-top: 0.3rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -100,5 +98,7 @@ footer { color: var(--muted); font: 400 0.85rem var(--display); }
   body { font-size: 16px; }
   .intro { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
   .photo { width: 96px; height: 96px; }
+  .side { justify-items: start; }
+  .icons { justify-content: flex-start; margin-left: -6px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
