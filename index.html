@@ -16,30 +16,29 @@
 <body>
 <div class="wrap">
 
-<nav class="top" aria-label="Contact">
-  <div class="icons">
-    <div class="pop-wrap">
-      <button class="icon" id="mailBtn" type="button" aria-label="Email" aria-expanded="false" aria-controls="mailPop">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.2V17h16V7.2l-8 5.3-8-5.3ZM5.4 7l6.6 4.4L18.6 7H5.4Z"/></svg>
-      </button>
-      <div class="pop" id="mailPop" role="dialog" aria-label="Email address" hidden>
-        <span class="pop-addr" id="emailText">maleksa2@u.rochester.edu</span>
-      </div>
-    </div>
-    <a class="icon" href="https://linkedin.com/in/mijaaleksandraviciute" target="_blank" rel="noopener" aria-label="LinkedIn">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm2.3 7.3V18h2.6v-7.7H6.3Zm1.3-4.1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm3.4 4.1V18h2.6v-4c0-1.1.2-2.1 1.5-2.1s1.4 1.2 1.4 2.2V18H19v-4.4c0-2.2-.5-3.5-2.9-3.5-1.2 0-2 .6-2.3 1.2v-1H11Z"/></svg>
-    </a>
-    <a class="icon cv" href="CV-Mija%20Aleksandraviciute.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)">CV</a>
-  </div>
-</nav>
-
 <div class="name">
   <h1 class="sr">Mija Aleksandraviciute</h1>
   <canvas id="nameDots" aria-hidden="true"></canvas>
 </div>
 
 <header class="intro">
-  <div class="photo">photo<img id="photo" alt="Mija Aleksandraviciute"></div>
+  <div class="side">
+    <div class="photo">photo<img id="photo" alt="Mija Aleksandraviciute"></div>
+    <nav class="icons" aria-label="Contact">
+      <div class="pop-wrap">
+        <button class="icon" id="mailBtn" type="button" aria-label="Email" aria-expanded="false" aria-controls="mailPop">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.2V17h16V7.2l-8 5.3-8-5.3ZM5.4 7l6.6 4.4L18.6 7H5.4Z"/></svg>
+        </button>
+        <div class="pop" id="mailPop" role="dialog" aria-label="Email address" hidden>
+          <span class="pop-addr" id="emailText">maleksa2@u.rochester.edu</span>
+        </div>
+      </div>
+      <a class="icon" href="https://linkedin.com/in/mijaaleksandraviciute" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm2.3 7.3V18h2.6v-7.7H6.3Zm1.3-4.1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm3.4 4.1V18h2.6v-4c0-1.1.2-2.1 1.5-2.1s1.4 1.2 1.4 2.2V18H19v-4.4c0-2.2-.5-3.5-2.9-3.5-1.2 0-2 .6-2.3 1.2v-1H11Z"/></svg>
+      </a>
+      <a class="icon cv" href="CV-Mija%20Aleksandraviciute.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)">CV</a>
+    </nav>
+  </div>
   <div class="bio">
     <p class="role">Data Science &amp; Economics, University of Rochester</p>
     <p>I'm interested in how AI systems represent people: how faithfully language models capture the views of different people and communities, and where biases might emerge. My past work spans computational social science and economics, and I'm increasingly interested in how interpretability and preference learning can help us understand and reduce these biases.</p>
