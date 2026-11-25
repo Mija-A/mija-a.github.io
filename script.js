@@ -22,7 +22,7 @@ document.querySelectorAll('.cite .copy').forEach(b => b.addEventListener('click'
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { set(false); btn.focus(); } });
 })();
 
-const nameFont = () => getComputedStyle(document.documentElement).getPropertyValue('--name').trim();
+const nameFont = () => getComputedStyle(document.documentElement).getPropertyValue('--name').trim() || '"Libre Baskerville", Baskerville, Georgia, serif';
 // Name in dots; near the cursor the dots link into a small network.
 (() => {
   const cv = document.getElementById('nameDots'), ctx = cv.getContext('2d');
