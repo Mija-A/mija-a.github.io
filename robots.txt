@@ -1,0 +1,6 @@
+# Keep the CV and photo out of search engines.
+# (index.html carries its own "noindex" tag, so it is left crawlable on purpose:
+#  search engines need to read that tag in order to obey it.)
+User-agent: *
+Disallow: /CV-
+Disallow: /photo.jpg
